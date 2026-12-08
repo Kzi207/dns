@@ -1,0 +1,33 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Create GitHub Release with Module Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "👑 Anh Tú • Shadowrocket Apex Bundle (${{ github.ref_name }})"
+          body: |
+            ## 👑 Nguyễn Ngọc Anh Tú • Shadowrocket Apex Suite (${{ github.ref_name }})
+            Tác giả: **Nguyễn Ngọc Anh Tú** (@z3rokaze / K4Z3X0R)
+
+            ### ✨ Tài Nguyên Phát Hành Chính Thức:
+            - 🚀 **`NguyenNgocAnhTu_Premium.module` & `NguyenNgocAnhTu_Shadowrocket.module`**: Bộ cấu hình Shadowrocket chuẩn mực, không DNS Hijack, tích hợp hostsVN Threat/Adblock & tối ưu Banking/Gaming VN.
+            - 🌐 **Web Portal**: [nguyenngocanhtu.duckdns.org](https://nguyenngocanhtu.duckdns.org/)
+            - 💬 **Hỗ Trợ & Liên Hệ**: [Facebook](https://www.facebook.com/NguyenNgocAnhTu.VN) • [Zalo](https://zalo.me/0332413262).
+          files: |
+            Module/NguyenNgocAnhTu_Premium.module
+            Module/NguyenNgocAnhTu_Shadowrocket.module
