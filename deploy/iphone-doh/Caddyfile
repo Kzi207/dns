@@ -1,0 +1,10 @@
+dns.khanhduy.id.vn {
+	route {
+		reverse_proxy /dns-query 127.0.0.1:3000 {
+			header_up -CF-Connecting-IP
+			header_up -True-Client-IP
+			header_up -X-Real-IP
+		}
+		respond 404
+	}
+}
